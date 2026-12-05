@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Playfair Display", Georgia, serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Literata", Georgia, serif;
+  --font-label: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-surface-lowest: #130d09;
+  --color-surface: #18120e;
+  --color-surface-container-low: #211a16;
+  --color-surface-container: #251e1a;
+  --color-surface-container-high: #302824;
+  --color-surface-highest: #3b332e;
+  --color-primary: #f2ca50;
+  --color-primary-container: #d4af37;
+  --color-primary-fixed: #ffe088;
+  --color-on-primary: #3c2f00;
+  --color-on-primary-fixed: #241a00;
+  --color-tertiary: #ffbdca;
+  --color-tertiary-container: #eb9dae;
+  --color-on-surface: #eee0d8;
+  --color-on-surface-variant: #d0c5af;
+  --color-outline-variant: #4d4635;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100dvh;
+    background-color: #130d09;
+    color: #eee0d8;
+    font-family: var(--font-body);
+  }
+}
+
+/* Stitch Heirloom Parchment Surface & Ink */
+.parchment-sheet {
+  background-color: #fbf5e9;
+  background-image:
+    radial-gradient(ellipse at 20% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 60%),
+    radial-gradient(ellipse at 85% 85%, rgba(212, 175, 55, 0.08) 0%, transparent 55%),
+    radial-gradient(circle at 50% 50%, rgba(251, 245, 233, 0.9) 0%, rgba(238, 224, 198, 0.6) 100%);
+  color: #2b1d14;
+}
+
+.sepia-ink {
+  color: #2b1d14;
+}
+
+.sepia-ink-muted {
+  color: rgba(43, 29, 20, 0.65);
+}
+
+.rose-gold-highlight {
+  background: linear-gradient(120deg, rgba(226, 149, 166, 0.25) 0%, rgba(212, 175, 55, 0.14) 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+  padding: 0.06em 0.28em;
+  border-radius: 3px;
+}
+
+.spine-shadow-left {
+  background: linear-gradient(90deg, transparent 84%, rgba(43, 29, 20, 0.05) 94%, rgba(43, 29, 20, 0.17) 100%);
+}
+
+.spine-shadow-right {
+  background: linear-gradient(270deg, transparent 84%, rgba(43, 29, 20, 0.04) 94%, rgba(43, 29, 20, 0.15) 100%);
+}
+
+.gilded-book-frame {
+  box-shadow:
+    0 28px 70px -15px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(212, 175, 55, 0.35),
+    inset 0 0 0 2px rgba(212, 175, 55, 0.18);
+}
+
+.glass-hud {
+  background: rgba(24, 18, 14, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.58);
+}
+
+.leather-cover {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(212, 175, 55, 0.09) 0%, transparent 55%),
+    radial-gradient(circle at 75% 80%, rgba(226, 149, 166, 0.07) 0%, transparent 50%),
+    linear-gradient(145deg, #322017 0%, #21150f 48%, #150e0a 100%);
+  box-shadow:
+    0 30px 70px -15px rgba(0, 0, 0, 0.88),
+    0 0 60px -10px rgba(212, 175, 55, 0.18),
+    inset 0 1px 1px rgba(255, 224, 136, 0.16),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.72);
+}
+
+.leather-ledge {
+  background: linear-gradient(180deg, #322218 0%, #22160f 65%, #160e09 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(242, 202, 80, 0.28),
+    0 -4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.gold-emboss {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.85),
+    0 0 18px rgba(242, 202, 80, 0.35),
+    0 0 36px rgba(212, 175, 55, 0.22);
+}
+
+/* Custom subtle parchment scrollbar */
+.parchment-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.parchment-scroll::-webkit-scrollbar-track {
+  background: rgba(212, 175, 55, 0.08);
+  border-radius: 9999px;
+}
+.parchment-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 90, 43, 0.28);
+  border-radius: 9999px;
+}

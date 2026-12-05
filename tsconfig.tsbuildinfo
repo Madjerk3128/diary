@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/closingcover.tsx","./src/components/fallbackdiary3d.tsx","./src/components/floatingdust.tsx","./src/components/letterspread.tsx","./src/components/openingoverlay.tsx","./src/components/splinediaryscene.tsx","./src/data/letterpages.ts","./src/utils/ambientaudio.ts"],"version":"5.9.3"}
