@@ -88,12 +88,12 @@ export function SplineDiaryScene({
     const isReading = stage === 'reading';
     const isClosing = stage === 'closing';
 
-    const coverDeg = isReading ? 168 : 0;
+    const coverDeg = isReading ? 171 : 0;
     const pagesDeg: [number, number, number, number] = [
-      isReading && currentPage >= 1 ? 164 : 0,
-      isReading && currentPage >= 2 ? 162 : 0,
-      isReading && currentPage >= 3 ? 160 : 0,
-      isReading && currentPage >= 4 ? 158 : 0,
+      isReading && currentPage >= 1 ? 168 : 0,
+      isReading && currentPage >= 2 ? 166 : 0,
+      isReading && currentPage >= 3 ? 164 : 0,
+      isReading && currentPage >= 4 ? 162 : 0,
     ];
 
     let zoom = isMobile ? 0.72 : 1.0;

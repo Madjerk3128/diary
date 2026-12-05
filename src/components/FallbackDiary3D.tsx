@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { CLOSING_MESSAGE } from '../data/letterPages';
+import { CLOSING_MESSAGE, DIARY_PAGES } from '../data/letterPages';
 
 export type DiaryStage = 'opening' | 'reading' | 'closing';
 
@@ -101,25 +101,55 @@ export function FallbackDiary3D({
 
           {/* Cream Pages Stack & Gold Edges */}
           <div
-            className="absolute inset-y-2 left-2 right-1 rounded-r-xl bg-[#fbf5e9] shadow-[inset_0_0_18px_rgba(138,102,54,0.25),6px_6px_0_#d4af37,10px_10px_28px_rgba(0,0,0,0.75)]"
+            className="parchment-sheet absolute inset-y-2 left-2 right-1 rounded-r-xl shadow-[inset_0_0_18px_rgba(138,102,54,0.25),6px_6px_0_#d4af37,10px_10px_28px_rgba(0,0,0,0.75)]"
             style={{ transform: 'translateZ(2px)' }}
           >
-            {/* Turning Cream Page Sheets */}
+            {/* Base Page 5 Ink Preview */}
+            <div className="pointer-events-none flex h-full flex-col justify-between p-4 text-left sm:p-6">
+              <span className="font-label text-[8px] uppercase tracking-[0.2em] text-[#6d4726]">
+                {DIARY_PAGES[4].badge}
+              </span>
+              <p className="font-body text-[9px] leading-relaxed text-[#2b1d14]/85 sm:text-[10px]">
+                {DIARY_PAGES[4].paragraphs.map((p) => p.lines.join(' ')).join(' ')}
+              </p>
+              <span className="font-headline text-[9px] italic text-[#6d4726]">V.</span>
+            </div>
+
+            {/* Turning Cream Page Sheets with Engraved Ink */}
             {Array.from({ length: 4 }, (_, idx) => {
               const turned = isOpen && currentPage > idx;
+              const pageData = DIARY_PAGES[idx];
               return (
                 <motion.div
                   key={idx}
-                  className="absolute inset-1 rounded-r-lg border-r-2 border-[#d4af37]/70 bg-[#fbf5e9] shadow-sm"
+                  className="parchment-sheet absolute inset-1 rounded-r-lg border-r-2 border-[#d4af37]/70 p-4 text-left shadow-sm sm:p-5"
                   style={{
                     transformOrigin: 'left center',
                     transformStyle: 'preserve-3d',
+                    backfaceVisibility: 'hidden',
                   }}
                   animate={{
                     rotateY: turned ? -162 + idx * 2 : 0,
                   }}
                   transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                />
+                >
+                  <div className="flex h-full flex-col justify-between">
+                    <span className="font-label text-[8px] uppercase tracking-[0.2em] text-[#6d4726]">
+                      {pageData.badge}
+                    </span>
+                    <div className="my-auto space-y-1.5">
+                      <p className="font-headline text-[11px] italic text-[#2b1d14] sm:text-xs">
+                        {pageData.heading}
+                      </p>
+                      <p className="font-body text-[9px] leading-relaxed text-[#2b1d14]/80 sm:text-[10px]">
+                        {pageData.paragraphs[0]?.lines.join(' ')}
+                      </p>
+                    </div>
+                    <span className="font-headline text-[9px] italic text-[#6d4726]">
+                      {pageData.roman}
+                    </span>
+                  </div>
+                </motion.div>
               );
             })}
           </div>
